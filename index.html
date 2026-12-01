@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liste de Noël de Bruno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Une colonne lisible, des cartes de produits en grille; vert sapin, rouge baie, gris froid. */
+  --bg: #f4f6f5;
+  --surface: #ffffff;
+  --ink: #17231e;
+  --muted: #57655e;
+  --line: #d9e0dc;
+  --accent: #1f5d46;
+  --accent-ink: #ffffff;
+  --berry: #a3303f;
+  --chip: #e3efe9;
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101a16;
+    --surface: #18251f;
+    --ink: #e8efeb;
+    --muted: #a3b3ab;
+    --line: #2b3d34;
+    --accent: #6fcf9e;
+    --accent-ink: #0c1a13;
+    --berry: #ff8d9a;
+    --chip: #1f3329;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101a16;
+  --surface: #18251f;
+  --ink: #e8efeb;
+  --muted: #a3b3ab;
+  --line: #2b3d34;
+  --accent: #6fcf9e;
+  --accent-ink: #0c1a13;
+  --berry: #ff8d9a;
+  --chip: #1f3329;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.5;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px 56px; }
+header { padding: 40px 0 20px; }
+.eyebrow { color: var(--berry); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; font-size: 13px; margin: 0 0 8px; }
+h1 { font-family: var(--font-display); font-size: clamp(2rem, 6vw, 3rem); line-height: 1.08; margin: 0 0 12px; text-wrap: balance; }
+.lead { max-width: 62ch; color: var(--muted); margin: 0; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 8px; }
+nav a {
+  color: var(--accent); background: var(--chip); text-decoration: none;
+  padding: 6px 12px; border-radius: 999px; font-size: 15px; font-weight: 600;
+}
+nav a:hover { text-decoration: underline; }
+a:focus-visible { outline: 3px solid var(--berry); outline-offset: 2px; }
+section { margin-top: 40px; scroll-margin-top: 16px; }
+h2 { font-family: var(--font-display); font-size: 1.6rem; line-height: 1.15; margin: 0 0 6px; text-wrap: balance; }
+.note { margin: 0 0 16px; color: var(--muted); max-width: 66ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0;
+}
+.card h3 { font-size: 1.05rem; line-height: 1.3; margin: 0; font-weight: 600; }
+.price { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent); margin: 0; }
+.info { margin: 0; color: var(--muted); font-size: 15.5px; flex: 1; }
+.shop { margin: 0; font-size: 15px; }
+.tag { display: inline-block; background: var(--chip); color: var(--accent); border-radius: 6px; padding: 2px 8px; font-size: 13px; font-weight: 600; margin-right: 6px; }
+.btn {
+  align-self: flex-start; background: var(--accent); color: var(--accent-ink);
+  text-decoration: none; font-weight: 600; padding: 9px 16px; border-radius: 8px; font-size: 15px;
+}
+.btn:hover { filter: brightness(1.08); }
+footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; max-width: 70ch; }
+footer p { margin: 0 0 8px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p class="eyebrow">Noël 2026</p>
+<h1>Liste de Noël de Bruno</h1>
+<p class="lead">Neuf idées de cadeaux, avec des prix repérés et des endroits où les trouver, en ligne ou en magasin. Chaque idée propose un à quatre choix. Un seul suffit. Pour les vêtements, la taille est XL.</p>
+<nav aria-label="Articles de la liste">
+<a href="#pyjama">Pyjama</a>
+<a href="#maillot">Maillot de bain</a>
+<a href="#tuba">Tuba</a>
+<a href="#combinaison">Combinaison</a>
+<a href="#cible">Cible</a>
+<a href="#eclairage">Anneau lumineux</a>
+<a href="#protection">Protection mousse</a>
+<a href="#flechettes">Fléchettes</a>
+<a href="#manette">Manette</a>
+</nav>
+</header>
+<main>
+<section id="pyjama">
+<h2>Pyjama</h2>
+<p class="note">Pyjama long en coton, pour l&#x27;hiver. Taille XL.</p>
+<div class="grid">
+<article class="card">
+<h3>Ensemble pyjama long en jersey de coton bio, Monoprix</h3>
+<p class="price">Prix sur la page</p>
+<p class="shop"><span class="tag">En ligne</span>La Redoute (en ligne)</p>
+<p class="info">Haut à col rond et manches longues, pantalon assorti, en coton bio. Gris, rayé.</p>
+<a class="btn" href="https://www.laredoute.fr/ppdp/prod-601501791.aspx" rel="noopener">Voir le produit</a>
+</article>
+<article class="card">
+<h3>Ensemble pyjama long homme en coton uni, Pierre Cardin</h3>
+<p class="price">Prix sur la page</p>
+<p class="shop"><span class="tag">En ligne ou magasin</span>Auchan (en ligne ou en magasin)</p>
+<p class="info">100 % coton, t-shirt à manches longues et pantalon, bleu marine et bleu ciel.</p>
+<a class="btn" href="https://www.auchan.fr/pierre-cardin-ensemble-pyjama-long-homme-en-coton-uni-logo-poitrine/pr-1d5981ae-bc48-4fbb-90f5-1aa52fa60578" rel="noopener">Voir le produit</a>
+</article>
+<article class="card">
+<h3>Ensemble de pyjama long en coton imprimé, Tommy Hilfiger</h3>
+<p class="price">124,90 €</p>
+<p class="shop"><span class="tag">En ligne ou magasin</span>Galeries Lafayette (en ligne ou en magasin)</p>
+<p class="info">Le choix haut de gamme, en bleu marine.</p>
+<a class="btn" href="https://www.galerieslafayette.com/p/ensemble+de+pyjama+long+coton+imprime-tommy+hilfiger/2013223332797/125" rel="noopener">Voir le produit</a>
+</article>
+</div>
+</section>
+<section id="maillot">
+<h2>Maillot de bain pour la piscine</h2>
+<p class="note">Boxer ou jammer de marque. Le short de bain (boardshort) est interdit en piscine. Taille XL : chez Speedo et Arena, la taille est parfois chiffrée, donc à vérifier dans le guide des tailles de la page.</p>
+<div class="grid">
+<article class="card">
+<h3>Boxer de bain Speedo Hyperboom Splice, bleu marine</h3>
+<p class="price">30,99 €</p>
+<p class="shop"><span class="tag">En ligne</span>Alltricks (en ligne)</p>
+<p class="info">Prix conseillé 44 €. Cordon de serrage à la taille.</p>
+<a class="btn" href="https://www.alltricks.fr/F-46286-combinaisons-_-maillots-de-bain/P-3235254-boxer_de_bain_speedo_homme_hyperboom_splice_bleu_marine" rel="noopener">Voir le produit</a>
+</article>
+<article class="card">
+<h3>Boxer de bain Speedo Valmilton, bleu</h3>
+<p class="price">28,99 €</p>
+<p class="shop"><span class="tag">En ligne</span>Alltricks (en ligne)</p>
+<p class="info">Prix conseillé 42 €. Le stock était limité sur la page.</p>
+<a class="btn" href="https://www.alltricks.fr/F-46286-combinaisons-_-maillots-de-bain/P-3239326-boxer_de_bain_speedo_homme_valmilton_bleu" rel="noopener">Voir le produit</a>
+</article>
+<article class="card">
+<h3>Jammer Arena Graphic, noir, blanc et bleu</h3>
+<p class="price">42 €</p>
+<p class="shop"><span class="tag">En ligne</span>Alltricks (en ligne)</p>
+<p class="info">Coupe mi-cuisse, très extensible, pour la piscine comme pour la plage.</p>
+<a class="btn" href="https://www.alltricks.fr/F-46286-combinaisons-_-maillots-de-bain/P-3373614-jammer_arena_graphic_noir_blanc_bleu_homme" rel="noopener">Voir le produit</a>
+</article>
+</div>
+</section>
+<section id="tuba">
+<h2>Tuba de nage</h2>
+<p class="note">Il faut un tuba frontal de natation, pas un tuba de plongée. Il se place devant le visage et se fixe sur la tête.</p>
+<div class="grid">
+<article class="card">
+<h3>Tuba frontal de natation 500, taille L, Nabaiji</h3>
+<p class="price">13,99 €</p>
+<p class="shop"><span class="tag">En ligne ou magasin</span>Decathlon (en ligne ou en magasin)</p>
+<p class="info">La taille L est adaptée aux visages larges. Une taille S existe aussi.</p>
+<a class="btn" href="https://www.decathlon.fr/p/tuba-frontal-de-natation-500-taille-l-bleu-jaune/_/R-p-305693" rel="noopener">Voir le produit</a>
+</article>
+<article class="card">
+<h3>Tuba frontal Ultra Light 20, TYR</h3>
+<p class="price">35 €</p>
+<p class="shop"><span class="tag">En ligne</span>Alltricks (en ligne)</p>
+<p class="info">Un tuba léger, noir, vendu par Sports Partners via Alltricks.</p>
+<a class="btn" href="https://www.alltricks.fr/F-11927-accessoires-natation/P-3065682-tuba_frontal_tyr_ultra_light_20_noir" rel="noopener">Voir le produit</a>
+</article>
+<article class="card">
+<h3>Tuba frontal Speedo Pro Training Snorkel</h3>
+<p class="price">Prix sur la page</p>
+<p class="shop"><span class="tag">En ligne</span>i-Run (en ligne)</p>
+<p class="info">Embout flexible en silicone, sangle en silicone, compatible avec des lunettes de natation.</p>
+<a class="btn" href="https://www.i-run.fr/accessoires/Triathlon-Natation_c1056/Speedo_m282/Speedo-Pro-Training-Snorkel_Speedo_fiche_148454.html" rel="noopener">Voir le produit</a>
+</article>
+</div>
+</section>
+<section id="combinaison">
+<h2>Combinaison de nage en mer pour le printemps</h2>
+<p class="note">Une combinaison fine de snorkeling et de nage en mer, pas une combinaison de triathlon. Néoprène de 2 mm, pour la mi-saison. Taille XL à vérifier sur chaque page.</p>
+<div class="grid">
+<article class="card">
+<h3>Combinaison snorkeling Beuchat Atoll, néoprène 2 mm, homme</h3>
+<p class="price">69,99 €</p>
+<p class="shop"><span class="tag">En ligne</span>Decathlon (en ligne)</p>
+<p class="info">Monopièce, zip frontal, col sans zip. Vendue jusqu&#x27;à épuisement du stock, au lieu de 79 €.</p>
+<a class="btn" href="https://www.decathlon.fr/p/combinaison-snorkeling-beuchat-homme-neoprene-2mm-atoll/_/R-p-341842" rel="noopener">Voir le produit</a>
+</article>
+<article class="card">
+<h3>Combinaison Beuchat Atoll Seaweed 2 mm, zip dorsal, homme</h3>
+<p class="price">136,90 €</p>
+<p class="shop"><span class="tag">En ligne</span>Decathlon (vendeur Beuchat, en ligne)</p>
+<p class="info">Néoprène ultrastretch de 2 mm, la version haut de gamme de l&#x27;Atoll.</p>
+<a class="btn" href="https://www.decathlon.fr/p/mp/beuchat/atoll-zd-2mm-seaweed-homme/_/R-p-b2f82e21-d6fd-4c05-92a9-efc8341a8194" rel="noopener">Voir le produit</a>
+</article>
+<article class="card">
+<h3>Shorty Beuchat Atoll Seaweed 2 mm, zip dorsal, homme</h3>
+<p class="price">99,90 €</p>
+<p class="shop"><span class="tag">En ligne</span>Decathlon (vendeur Beuchat, en ligne)</p>
+<p class="info">Jambes et bras courts, pour une eau déjà plus douce.</p>
+<a class="btn" href="https://www.decathlon.fr/p/mp/shorty-homme-atoll-seaweed-2-mm-zip-dorsal/9a5d531e-39e4-42fa-a281-4799677bbea2/c5" rel="noopener">Voir le produit</a>
+</article>
+</div>
+</section>
+<section id="cible">
+<h2>Cible de fléchettes à pointes acier</h2>
+<p class="note">Une cible en sisal de taille officielle, pour fléchettes à pointes acier, pas une cible électronique ni à pointes plastique.</p>
+<div class="grid">
+<article class="card">
+<h3>Cible Winmau Blade 6 Triple Core</h3>
+<p class="price">99,99 €</p>
+<p class="shop"><span class="tag">En ligne</span>Decathlon (en ligne)</p>
+<p class="info">La cible officielle du PDC, livrée en 48 h.</p>
+<a class="btn" href="https://www.decathlon.fr/p/cible-de-flechettes-winmau-blade-6-triple-core-cible-officielle-du-pdc/381288/m9001633" rel="noopener">Voir le produit</a>
+</article>
+<article class="card">
+<h3>Cible Unicorn Eclipse Pro, sisal</h3>
+<p class="price">49,99 €</p>
+<p class="shop"><span class="tag">En ligne ou magasin</span>Decathlon (en ligne ou en magasin)</p>
+<p class="info">Une autre marque de référence. Decathlon affiche 49,99 € sur ses sites belge et grec, à confirmer sur le site français.</p>
+<a class="btn" href="https://www.decathlon.fr/p/cible-de-flechettes-pointes-acier-sisal-eclipse-pro-unicorn/X8581726/m8581726" rel="noopener">Voir le produit</a>
+</article>
+<article class="card">
+<h3>Cible de fléchettes traditionnelle 45 cm, De Faugères</h3>
+<p class="price">64,26 €</p>
+<p class="shop"><span class="tag">En ligne</span>Auchan (en ligne)</p>
+<p class="info">Sisal, bullseye sans agrafe, taille officielle. Livrée avec 6 fléchettes à pointe acier.</p>
+<a class="btn" href="https://www.auchan.fr/de-faugeres-cible-de-flechettes-traditionnelle-45cm-noir/pr-e5b2c4dc-5258-4f35-a8a4-4f122dbcc1c5" rel="noopener">Voir le produit</a>
+</article>
+</div>
+</section>
+<section id="eclairage">
+<h2>Anneau lumineux</h2>
+<p class="note">L&#x27;anneau lumineux que Bruno a repéré, pour éclairer la cible.</p>
+<div class="grid">
+<article class="card">
+<h3>Anneau lumineux pour cible de fléchettes</h3>
+<p class="price">Prix sur la page</p>
+<p class="shop"><span class="tag">En ligne</span>Kaufland (en ligne)</p>
+<p class="info">Le modèle choisi par Bruno. Le prix et les détails sont sur la page du produit.</p>
+<a class="btn" href="https://www.kaufland.fr/product/436610335/" rel="noopener">Voir le produit</a>
+</article>
+</div>
+</section>
+<section id="protection">
+<h2>Protection en mousse</h2>
+<p class="note">Un anneau de protection murale en mousse autour de la cible de 45 cm. Les liens mènent à chaque produit.</p>
+<div class="grid">
+<article class="card">
+<h3>Winmau Surround Pro Line Blade 6</h3>
+<p class="price">42 €</p>
+<p class="shop"><span class="tag">En ligne</span>Dartshopper (en ligne)</p>
+<p class="info">Anneau de protection pour cible Blade 6, en gris, bleu, rouge, blanc ou noir. 42 € au lieu de 56 € pour le Cyber Monday du 30 novembre. Expédition sous 24 h, livraison gratuite dès 75 €.</p>
+<a class="btn" href="https://www.dartshopper.fr/winmau-surround-pro-line-blade-6/" rel="noopener">Voir le produit</a>
+</article>
+<article class="card">
+<h3>Relaxdays Dart Catchring R7, 4 pièces, EVA, rouge</h3>
+<p class="price">34,99 €</p>
+<p class="shop"><span class="tag">En ligne</span>Kaufland (en ligne)</p>
+<p class="info">Anneau de 72 cm de diamètre extérieur, pour une cible de 45 cm. Livraison gratuite.</p>
+<a class="btn" href="https://www.kaufland.fr/product/344377713/" rel="noopener">Voir le produit</a>
+</article>
+<article class="card">
+<h3>Anneau de protection extérieur pour cible 45 cm, De Faugères, noir</h3>
+<p class="price">Prix sur la page</p>
+<p class="shop"><span class="tag">En ligne</span>Auchan (en ligne)</p>
+<p class="info">En EVA, 72,5 cm de diamètre extérieur, facile à assembler.</p>
+<a class="btn" href="https://www.auchan.fr/de-faugeres-anneau-de-protection-exterieur-cible-45cm-noir/pr-5164f345-d2a6-4f38-844e-741510457fc1" rel="noopener">Voir le produit</a>
+</article>
+<article class="card">
+<h3>Roleo Dart Surround Catchring, noir, 4 pièces</h3>
+<p class="price">à partir de 45,90 €</p>
+<p class="shop"><span class="tag">En ligne</span>Kaufland (en ligne)</p>
+<p class="info">Mousse noire en 4 parties qui s&#x27;assemblent. Prix relevé en avril 2026 sur la page.</p>
+<a class="btn" href="https://www.kaufland.fr/product/317171937/" rel="noopener">Voir le produit</a>
+</article>
+</div>
+</section>
+<section id="flechettes">
+<h2>Ensembles de fléchettes pour les invités</h2>
+<p class="note">Des fléchettes à pointes acier pas chères, pour que d&#x27;autres puissent jouer. Les ensembles de 12 font quatre triplettes.</p>
+<div class="grid">
+<article class="card">
+<h3>3 fléchettes pointes acier T120, Canaveral</h3>
+<p class="price">7,99 € la triplette</p>
+<p class="shop"><span class="tag">En ligne ou magasin</span>Decathlon (en ligne ou en magasin)</p>
+<p class="info">Conçues pour découvrir les pointes acier à la maison. Deux triplettes reviennent à 15,98 €.</p>
+<a class="btn" href="https://www.decathlon.fr/p/3-flechettes-pointes-acier-t120/185832/m8402849" rel="noopener">Voir le produit</a>
+</article>
+<article class="card">
+<h3>3 fléchettes pointes acier T900, Canaveral</h3>
+<p class="price">26,99 € la triplette</p>
+<p class="shop"><span class="tag">En ligne ou magasin</span>Decathlon (en ligne ou en magasin)</p>
+<p class="info">Conçues pour jouer en compétition à la maison ou en club. Noté 5/5 sur 7 avis, soit 9 € la fléchette.</p>
+<a class="btn" href="https://www.decathlon.fr/p/3-flechettes-pointes-acier-t900/_/R-p-185855" rel="noopener">Voir le produit</a>
+</article>
+<article class="card">
+<h3>Centaur, lot de 12 fléchettes à pointe acier, 22 g, avec étui</h3>
+<p class="price">18,53 €</p>
+<p class="shop"><span class="tag">En ligne</span>Amazon (en ligne)</p>
+<p class="info">Barils de 21 g, tiges en PVC givré, ailettes et étui fournis.</p>
+<a class="btn" href="https://www.amazon.fr/CENTAUR-fl%C3%A9chettes-professionnelles-ailettes-fl%C3%A9chette/dp/B07WQWCWWH" rel="noopener">Voir le produit</a>
+</article>
+<article class="card">
+<h3>Rose Kuli, lot de 12 fléchettes pointe acier, 24 g</h3>
+<p class="price">22,99 €</p>
+<p class="shop"><span class="tag">En ligne</span>Amazon (en ligne)</p>
+<p class="info">Livrées avec 20 ailettes en 4 styles et 12 tiges en aluminium.</p>
+<a class="btn" href="https://www.amazon.fr/Rose-Kuli-Fl%C3%A9chettes-Grammes-Pointes/dp/B01NCI61ZL" rel="noopener">Voir le produit</a>
+</article>
+<article class="card">
+<h3>Playtastic, jeu de 12 fléchettes en laiton, pointes acier</h3>
+<p class="price">9,95 €</p>
+<p class="shop"><span class="tag">En ligne</span>Amazon (en ligne)</p>
+<p class="info">Le plus économique. Les frais de livraison sont en plus.</p>
+<a class="btn" href="https://www.amazon.fr/Playtastic-Jeu-12-fl%C3%A9chettes-Laiton/dp/B07TTT7TJW" rel="noopener">Voir le produit</a>
+</article>
+</div>
+</section>
+<section id="manette">
+<h2>Manette de jeu pour l&#x27;ordinateur</h2>
+<p class="note">Une manette compatible avec Windows, avec ou sans fil.</p>
+<div class="grid">
+<article class="card">
+<h3>8BitDo Ultimate C, manette filaire Xbox et PC</h3>
+<p class="price">44,95 €</p>
+<p class="shop"><span class="tag">En ligne ou magasin</span>LDLC (en ligne ou retrait en boutique)</p>
+<p class="info">Filaire, licence officielle Xbox. LDLC annonçait un délai de plus de 15 jours au 2 novembre : à vérifier avant de commander pour Noël.</p>
+<a class="btn" href="https://www.ldlc.com/fiche/PB00677826.html" rel="noopener">Voir le produit</a>
+</article>
+<article class="card">
+<h3>8BitDo Ultimate 3, manette sans fil avec dock</h3>
+<p class="price">69,95 €</p>
+<p class="shop"><span class="tag">En ligne ou magasin</span>LDLC (en ligne ou retrait en boutique)</p>
+<p class="info">Trois modes de connexion : USB, sans fil 2,4 GHz et Bluetooth. Se recharge sur son dock.</p>
+<a class="btn" href="https://www.ldlc.com/fiche/PB00721851.html" rel="noopener">Voir le produit</a>
+</article>
+</div>
+</section>
+</main>
+<footer>
+<p>Prix relevés le 30 novembre 2026 sur les sites indiqués. Ils peuvent changer, surtout pendant les promotions de fin d'année. Il vaut mieux les vérifier au moment d'acheter.</p>
+<p>Taille de vêtement : XL. Elle n'est pas toujours proposée sur les modèles listés, il faut donc la sélectionner sur la page avant de commander. En magasin, le stock se vérifie sur le site de l'enseigne avant le déplacement.</p>
+</footer>
+</div>
+</body>
+</html>
